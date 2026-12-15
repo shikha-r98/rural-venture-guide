@@ -65,18 +65,19 @@ function MapPage() {
         : { key: "crowdedHere", cls: "bg-tomato/20 text-tomato" };
 
   return (
-    <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 xl:grid-cols-[minmax(0,1.12fr)_minmax(22rem,0.88fr)] xl:items-start">
       <Panel
         title={tr("mapTitle")}
+        className="min-w-0"
         badge={
           <span className="rounded-full bg-mint/25 px-2 py-0.5 text-xs font-bold text-mint-deep">
             {village.name[lang]}
           </span>
         }
       >
-        <div className="relative overflow-hidden rounded-2xl bg-paper">
+        <div className="relative min-w-0 overflow-hidden rounded-xl bg-paper">
           {hydrated ? (
-            <Suspense fallback={<div className="h-[320px] lg:h-[420px]" />}>
+            <Suspense fallback={<div className="h-[300px] sm:h-[360px] xl:h-[min(48vh,540px)]" />}>
               <LiveMap
                 queries={[
                   `${village.name.en}, ${village.district.en}, ${village.stateName.en}, India`,
@@ -93,7 +94,7 @@ function MapPage() {
               />
             </Suspense>
           ) : (
-            <div className="h-[320px] lg:h-[420px]" />
+            <div className="h-[300px] sm:h-[360px] xl:h-[min(48vh,540px)]" />
           )}
           <span className="pointer-events-none absolute left-12 top-2 z-[500] rounded-full bg-paper/90 px-2 py-0.5 text-[10px] font-bold text-sign">
             {radius} km
@@ -123,7 +124,7 @@ function MapPage() {
         </div>
 
         {/* Category filter */}
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1">
+        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 xl:flex-nowrap">
           <button
             type="button"
             onClick={() => setCategory("all")}
@@ -147,7 +148,7 @@ function MapPage() {
           ))}
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-paper p-3">
+        <div className="mt-3 flex flex-col gap-1 rounded-xl bg-paper p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
           <div className="text-xs text-ink/70">
             <span className="font-num text-lg font-bold text-sign">{visible.length}</span>{" "}
             {tr("shopsWithin")} {radius} km
@@ -158,7 +159,7 @@ function MapPage() {
         </div>
       </Panel>
 
-      <Panel title={tr("sameTypeNearby")}>
+      <Panel title={tr("sameTypeNearby")} className="min-w-0 xl:max-h-[calc(100vh-8rem)] xl:overflow-y-auto">
         {visible.length === 0 ? (
           <p className="text-xs text-ink/60">{tr("noShopsHere")}</p>
         ) : (
@@ -172,9 +173,9 @@ function MapPage() {
                   selected === p.id ? "bg-mint/20 ring-1 ring-sign/40" : "bg-paper"
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="text-sm font-bold text-ink">
+                <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                  <div className="min-w-0">
+                    <div className="break-words text-sm font-bold text-ink">
                       {p.emoji} {p.name[lang]}
                     </div>
                     <div className="text-xs text-ink/60">
@@ -182,7 +183,7 @@ function MapPage() {
                       {p.openNow ? tr("openNow") : tr("closedNow")}
                     </div>
                   </div>
-                  <div className="text-right">
+                  <div className="shrink-0 text-right">
                     <div className="font-num text-base font-bold text-sign">{p.distanceKm} km</div>
                     <div className="text-[10px] text-ink/60">
                       {formatRupees(p.rent)} {tr("perMonth")}
@@ -204,7 +205,7 @@ function MapPage() {
         )}
       </Panel>
 
-      <p className="px-1 pb-2 text-[11px] text-ink/50">{tr("estimateNote")}</p>
+      <p className="min-w-0 px-1 pb-2 text-[11px] text-ink/50">{tr("estimateNote")}</p>
     </div>
   );
 }

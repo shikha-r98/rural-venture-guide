@@ -49,6 +49,7 @@ export default function LiveMap({ queries, places, radiusKm, selected, onSelect,
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
   const libRef = useRef<typeof L | null>(null);
+  const resizeObserverRef = useRef<ResizeObserver | null>(null);
   const [center, setCenter] = useState<[number, number] | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -67,10 +68,14 @@ export default function LiveMap({ queries, places, radiusKm, selected, onSelect,
         .addTo(map);
       layerRef.current = lib.layerGroup().addTo(map);
       mapRef.current = map;
+      resizeObserverRef.current = new ResizeObserver(() => map.invalidateSize({ pan: false }));
+      resizeObserverRef.current.observe(el.current);
       setReady(true);
     })();
     return () => {
       cancelled = true;
+      resizeObserverRef.current?.disconnect();
+      resizeObserverRef.current = null;
       mapRef.current?.remove();
       mapRef.current = null;
     };
@@ -123,5 +128,5 @@ export default function LiveMap({ queries, places, radiusKm, selected, onSelect,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, center, places, radiusKm, selected]);
 
-  return <div ref={el} className="relative z-0 h-[320px] w-full lg:h-[420px]" />;
+  return <div ref={el} className="relative z-0 h-[300px] w-full min-w-0 sm:h-[360px] xl:h-[min(48vh,540px)]" />;
 }
